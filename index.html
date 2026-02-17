@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vasantha Senen G | SQL & PL/SQL Developer</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --dark: #0f172a;
+    --light: #f8fafc;
+    --gray: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--dark);
+    color: var(--light);
+    line-height: 1.6;
+}
+
+header {
+    padding: 40px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+}
+
+header h1 {
+    font-size: 2.5rem;
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+    background: #1e293b;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: var(--light);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.skills, .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #334155;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1e293b;
+    color: var(--gray);
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Vasantha Senan G</h1>
+    <p>Senior SQL & PL/SQL Developer | 5.5+ Years Experience | M.Tech AI/DS</p>
+    <br>
+    <button onclick="downloadResume()">Download Resume</button>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        Experienced SQL & PL/SQL Developer with 5.5+ years of expertise in writing 
+        complex SQL queries, procedures, functions, packages, triggers and performance tuning.
+        Currently pursuing M.Tech in AI & Data Science to expand into Data Engineering and AI solutions.
+    </p>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="card">
+            <h3>Database</h3>
+            <p>Oracle SQL, PL/SQL, Performance Tuning, Procedures,Functions,Triggers,packages</p>
+        </div>
+        <div class="card">
+            <h3>Tools</h3>
+            <p>SQL Developer, TOAD, Git, Linux</p>
+        </div>
+        <div class="card">
+            <h3>AI / Data Science</h3>
+            <p>M.tech in AI/DS pursuing</p>
+        </div>
+    </div>
+</section>
+
+<section id="experience">
+    <h2>Experience</h2>
+    <div class="card">
+        <h3>Senior PL/SQL Developer</h3>
+        <p>2020 – sep-20-2025</p>
+        <ul>
+            <li>Developed complex procedures, packages and triggers</li>
+            <li>Optimized SQL queries reducing execution time by 40%</li>
+            <li>Worked in banking domain applications</li>
+            <li>Created DBMS_SCHEDULER jobs</li>
+        </ul>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>Banking Transaction System</h3>
+            <p>High-performance PL/SQL backend system for secure transaction processing.</p>
+        </div>
+        <div class="card">
+            <h3>Automated Reporting Tool</h3>
+            <p>Generated dynamic analytical reports using SQL window functions.</p>
+        </div>
+        <div class="card">
+            <h3>Salary Analysis Dashboard</h3>
+            <p>Department-wise salary ranking using analytical functions.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <P>Phone: 8610007656</p>
+    <p>Email: vasanthasenan.mech@gmail.com</p>
+    <p>LinkedIn: www.linkedin.com/in/vasanth-senan-g-immediate-joiner-a5aa49368</p>
+    <p>GitHub: github.com/yourgithub</p>
+</section>
+
+<footer>
+    © 2026 Vasanth G | Built with HTML, CSS & JavaScript
+</footer>
+
+<script>
+function downloadResume() {
+    alert("Upload your resume file and link it here!");
+}
+
+// Smooth Scroll
+document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href'))
+            .scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
+</body>
+</html>
+
