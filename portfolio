@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vasanth | Senior SQL & PL/SQL Developer</title>
+
+<style>
+/* =========================
+   CSS VARIABLES
+========================= */
+:root {
+  --primary: #4f46e5;
+  --secondary: #9333ea;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --gray: #94a3b8;
+  --card-bg: #ffffff;
+}
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+section {
+  padding: 80px 10%;
+}
+
+h1, h2, h3 {
+  margin-bottom: 20px;
+}
+
+p {
+  color: var(--gray);
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-right: 10px;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.btn-outline {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 10%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  z-index: 1000;
+}
+
+nav h2 {
+  color: var(--primary);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav ul li a.active,
+nav ul li a:hover {
+  color: var(--primary);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+#hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(to right, #eef2ff, #f3e8ff);
+}
+
+#hero h1 {
+  font-size: 3rem;
+}
+
+#hero span {
+  color: var(--primary);
+}
+
+/* =========================
+   ABOUT
+========================= */
+.skills {
+  margin-top: 20px;
+}
+
+.skill {
+  margin-bottom: 15px;
+}
+
+.progress {
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 8px;
+  width: 0;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  transition: width 1s ease;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================
+   TIMELINE
+========================= */
+.timeline {
+  border-left: 3px solid var(--primary);
+  padding-left: 20px;
+}
+
+.timeline-item {
+  margin-bottom: 30px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form input, form textarea {
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+form button {
+  border: none;
+  cursor: pointer;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #1e293b;
+  color: white;
+}
+
+#topBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+  padding: 10px 15px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    position: absolute;
+    right: 10%;
+    top: 60px;
+    background: white;
+    display: none;
+    width: 200px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  nav ul.show {
+    display: block;
+  }
+
+  nav ul li {
+    margin: 10px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+  <h2>Vasanth</h2>
+  <div class="menu-toggle">&#9776;</div>
+  <ul>
+    <li><a href="#hero" class="nav-link active">Home</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#projects" class="nav-link">Projects</a></li>
+    <li><a href="#experience" class="nav-link">Experience</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div>
+    <h1>Hi, I'm <span>Vasanth</span></h1>
+    <h3>Senior SQL & PL/SQL Developer</h3>
+    <p>5.5+ Years Experience | Banking Domain | Performance Tuning Expert</p>
+    <br>
+    <a href="#contact" class="btn btn-primary">Hire Me</a>
+    <a href="#projects" class="btn btn-outline">View Projects</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I specialize in writing complex SQL queries, PL/SQL procedures, packages, performance tuning, indexing strategies, and enterprise banking solutions.</p>
+
+  <div class="skills">
+    <div class="skill">
+      <h4>SQL</h4>
+      <div class="progress"><div class="progress-bar" data-width="95%"></div></div>
+    </div>
+    <div class="skill">
+      <h4>PL/SQL</h4>
+      <div class="progress"><div class="progress-bar" data-width="90%"></div></div>
+    </div>
+    <div class="skill">
+      <h4>Oracle Performance Tuning</h4>
+      <div class="progress"><div class="progress-bar" data-width="85%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects-grid">
+    <div class="card">
+      <h3>Banking Transaction System</h3>
+      <p>High-volume transaction processing with optimized queries and indexing.</p>
+    </div>
+    <div class="card">
+      <h3>Payroll Management System</h3>
+      <p>Automated salary calculations using PL/SQL packages and procedures.</p>
+    </div>
+    <div class="card">
+      <h3>Data Migration Tool</h3>
+      <p>Large-scale data migration with validation and performance optimization.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>Senior SQL Developer</h3>
+      <p>Banking Domain | 2021 - Present</p>
+    </div>
+    <div class="timeline-item">
+      <h3>PL/SQL Developer</h3>
+      <p>Financial Systems | 2018 - 2021</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit" class="btn btn-primary">Send Message</button>
+    <p id="formMessage"></p>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Vasanth | Senior SQL & PL/SQL Developer</p>
+</footer>
+
+<div id="topBtn">&#8679;</div>
+
+<script>
+// Mobile Menu Toggle
+const toggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('nav ul');
+toggle.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+});
+
+// Active Link Highlight
+const sections = document.querySelectorAll('section');
+const links = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (pageYOffset >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  links.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+
+  // Back to top button
+  document.getElementById('topBtn').style.display =
+    window.scrollY > 300 ? 'block' : 'none';
+});
+
+// Skill Bar Animation
+window.addEventListener('scroll', () => {
+  document.querySelectorAll('.progress-bar').forEach(bar => {
+    const rect = bar.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      bar.style.width = bar.getAttribute('data-width');
+    }
+  });
+});
+
+// Contact Form
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('formMessage').textContent =
+    "Thank you! Your message has been sent successfully.";
+  this.reset();
+});
+
+// Back to Top
+document.getElementById('topBtn').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
